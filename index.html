@@ -15,16 +15,17 @@
 </head>
 <body><main>
 <header><h1>看山同桌</h1><p>你的想法，有个同桌。</p></header>
-<video id="video" controls playsinline preload="none" poster="assets/cover.png" aria-label="看山同桌产品演示视频">
-<source src="assets/kanshan-demo.mp4" type="video/mp4">
-你的浏览器不支持在线播放，请<a href="assets/kanshan-demo.mp4">打开视频文件</a>。
+<video id="video" controls controlslist="nodownload noremoteplayback" disableremoteplayback playsinline preload="none" poster="assets/cover.png" aria-label="看山同桌产品演示视频">
+<source src="assets/kanshan-demo-v2.mp4" type="video/mp4">
+你的浏览器暂不支持在线播放，请使用新版浏览器访问。
 </video>
-<nav aria-label="视频操作"><button id="play" type="button">播放视频</button><a href="assets/kanshan-demo.mp4" download="看山同桌.mp4">下载视频</a><span id="status" aria-live="polite">02:47 · 1080p · 点击播放</span></nav>
-<p id="error" hidden>视频暂时无法加载，请刷新页面，或点击“下载视频”直接打开。</p>
-<footer>看山同桌 · 产品演示</footer>
+<nav aria-label="视频操作"><button id="play" type="button">播放视频</button><span id="status" aria-live="polite">02:55 · 1080p · 点击播放</span></nav>
+<p id="error" hidden>视频暂时无法加载，请刷新页面或稍后重试。</p>
+<footer>看山同桌 · 溯源行动联合创作<br>队长及项目统筹：刘书宁 · 团队成员：徐瑞恒、刘兴妤、魏严</footer>
 </main>
 <script>
 const v=document.getElementById('video'),b=document.getElementById('play'),s=document.getElementById('status'),e=document.getElementById('error');
+v.addEventListener('contextmenu',event=>event.preventDefault());
 b.addEventListener('click',async()=>{try{if(v.paused)await v.play();else v.pause()}catch(_){e.hidden=false}});
 v.addEventListener('play',()=>{b.textContent='暂停播放';s.textContent='正在播放';e.hidden=true});
 v.addEventListener('pause',()=>{b.textContent=v.ended?'重新播放':'继续播放';s.textContent=v.ended?'播放完毕':'已暂停'});
