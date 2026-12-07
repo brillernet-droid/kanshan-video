@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看山同桌｜你的想法，有个同桌。</title>
+<meta name="description" content="看山同桌产品演示。你的想法，有个同桌。">
+<meta property="og:title" content="看山同桌｜你的想法，有个同桌。">
+<meta property="og:description" content="点击观看看山同桌产品演示。">
+<meta property="og:image" content="https://brillernet-droid.github.io/kanshan-video/assets/cover.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1e8">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e8;color:#203f34;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1200px;margin:36px auto;padding:0 24px}header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}h1{font-size:24px;font-weight:600;margin:0}header p{margin:0;color:#486155}video{display:block;width:100%;aspect-ratio:1672/941;background:#e9e4de;object-fit:contain;border-radius:12px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0}button,a{font:inherit}button{padding:10px 24px;background:#356458;color:white;border:0;border-radius:8px;cursor:pointer}button:hover{background:#244a3f}a{color:#356458;text-underline-offset:4px}button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #2773c8;outline-offset:4px}::selection{background:#c9ded3}footer{margin-top:28px;padding-top:16px;border-top:1px solid #ccd4ca;color:#486155;font-size:14px}#status{font-size:14px;color:#486155}#error{color:#983a27}#error[hidden]{display:none}@media(max-width:600px){main{margin:20px auto;padding:0 14px}header{display:block}header p{margin-top:4px;font-size:14px}h1{font-size:22px}video{border-radius:8px}nav{gap:12px}footer{margin-top:22px}}
+</style>
+</head>
+<body><main>
+<header><h1>看山同桌</h1><p>你的想法，有个同桌。</p></header>
+<video id="video" controls playsinline preload="none" poster="assets/cover.png" aria-label="看山同桌产品演示视频">
+<source src="assets/kanshan-demo.mp4" type="video/mp4">
+你的浏览器不支持在线播放，请<a href="assets/kanshan-demo.mp4">打开视频文件</a>。
+</video>
+<nav aria-label="视频操作"><button id="play" type="button">播放视频</button><a href="assets/kanshan-demo.mp4" download="看山同桌.mp4">下载视频</a><span id="status" aria-live="polite">02:47 · 1080p · 点击播放</span></nav>
+<p id="error" hidden>视频暂时无法加载，请刷新页面，或点击“下载视频”直接打开。</p>
+<footer>看山同桌 · 产品演示</footer>
+</main>
+<script>
+const v=document.getElementById('video'),b=document.getElementById('play'),s=document.getElementById('status'),e=document.getElementById('error');
+b.addEventListener('click',async()=>{try{if(v.paused)await v.play();else v.pause()}catch(_){e.hidden=false}});
+v.addEventListener('play',()=>{b.textContent='暂停播放';s.textContent='正在播放';e.hidden=true});
+v.addEventListener('pause',()=>{b.textContent=v.ended?'重新播放':'继续播放';s.textContent=v.ended?'播放完毕':'已暂停'});
+v.addEventListener('ended',()=>{b.textContent='重新播放';s.textContent='播放完毕'});
+v.addEventListener('waiting',()=>{s.textContent='视频加载中…'});
+v.addEventListener('playing',()=>{s.textContent='正在播放'});
+v.addEventListener('error',()=>{e.hidden=false;s.textContent='加载失败'});
+</script></body></html>
